@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelişmiş Hastalık Teşhis Sistemi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-user-md"></i> Hastalık Teşhis Sistemi</h1>
+            <p>Semptomlarınızı açıklayın, size en uygun hastalık tahmini yapalım</p>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div class="main-content">
+            <!-- Semptom Girişi -->
+            <div class="input-section">
+                <h2 class="section-title">
+                    <i class="fas fa-edit"></i>
+                    Semptomlarınızı Yazın
+                </h2>
+                
+                <textarea 
+                    id="symptomInput" 
+                    class="symptom-input"
+                    placeholder="Semptomlarınızı detaylı bir şekilde yazın... (Örnek: Başım ağrıyor, ateşim var, öksürüyorum)"
+                    rows="6"
+                ></textarea>
+                
+                <div class="button-group">
+                    <button id="analyzeBtn" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Hastalık Analizi Yap
+                    </button>
+                    <button id="testBtn" class="btn btn-secondary">
+                        <i class="fas fa-vial"></i>
+                        Semptom Testi
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i>
+                        Temizle
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sonuçlar -->
+            <div class="results-section">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    Analiz Sonuçları
+                </h2>
+                
+                <!-- Yükleniyor -->
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Semptomlarınız analiz ediliyor...</p>
+                </div>
+                
+                <!-- Sonuç yok -->
+                <div id="noResults" class="info-card" style="display: block;">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Analiz Bekleniyor</h3>
+                    <p>Semptomlarınızı girin ve analiz başlatın.</p>
+                </div>
+                
+                <!-- Sonuçlar -->
+                <div id="results" class="results">
+                    <!-- Dinamik içerik buraya gelecek -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Bilgi Kartları -->
+        <div class="info-cards">
+            <div class="info-card">
+                <i class="fas fa-brain"></i>
+                <h3>Yapay Zeka</h3>
+                <p>Gelişmiş makine öğrenmesi algoritmaları kullanılarak analiz yapılır.</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-database"></i>
+                <h3>Geniş Veri Tabanı</h3>
+                <p>753 hastalık ve 377 semptom verisi ile kapsamlı analiz.</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-user-shield"></i>
+                <h3>Güvenli</h3>
+                <p>Verileriniz güvenli bir şekilde işlenir ve saklanmaz.</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3>Hızlı</h3>
+                <p>Saniyeler içinde sonuç alın ve hemen önerileri görün.</p>
+            </div>
+        </div>
+
+        <!-- Model Info -->
+        <div class="model-info" id="modelInfo">
+            <i class="fas fa-cog fa-spin"></i>
+            Model bilgileri yükleniyor...
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
